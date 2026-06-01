@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Team Availability Tracker</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container mt-5">
+    <h1 class="text-center mb-5">
+        👥 Team Availability Tracker
+    </h1>
+
+    <div class="row">
+        {% for member in members %}
+        <div class="col-md-3">
+            <div class="card member-card shadow">
+                <div class="card-body text-center">
+                    <h3>{{ member[1] }}</h3>
+
+                    {% if member[2] == 1 %}
+                    <p class="available">
+                        Available ✅
+                    </p>
+                    {% else %}
+                    <p class="not-available">
+                        Not Available ❌
+                    </p>
+                    {% endif %}
+
+                    <a href="/toggle/{{ member[0] }}" class="btn btn-primary">
+                        Toggle Status
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
